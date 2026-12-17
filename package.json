@@ -1,1 +1,20 @@
-{"name":"videos-animados-cloud","version":"0.1.0","private":true,"type":"module","engines":{"node":">=22"},"scripts":{"check":"node --check renderer/src/index.mjs && node --check api/src/contracts.mjs","test":"node --test"}}
+{
+  "name": "videos-animados-cloud",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "check": "node --check renderer/src/index.mjs && node --check api/src/contracts.mjs && node --check renderer/src/job.mjs",
+    "test": "node --test",
+    "render:smoke": "remotion render renderer/src/index.jsx AnimatedVideo $RUNNER_TEMP/animated-video-smoke.mp4 --codec=h264 --scale=0.5 --frames=0-89"
+  },
+  "dependencies": {
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.295"
+  },
+  "devDependencies": {
+    "@remotion/cli": "4.0.295"
+  }
+}
