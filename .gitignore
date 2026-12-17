@@ -221,3 +221,24 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Node and private media
+node_modules/
+npm-debug.log*
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+credentials/
+uploads/
+private-media/
+renders/
+output/
+*.mp4
+*.mov
+*.wav
+*.mp3
+*.m4a
+.vscode/
+.idea/
