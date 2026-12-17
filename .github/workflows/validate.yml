@@ -1,23 +1,39 @@
 name: Validate project scaffold
+
 on:
   push:
     branches: [main]
   pull_request:
     branches: [main]
   workflow_dispatch:
+
 permissions:
   contents: read
+
 concurrency:
   group: validate-${{ github.ref }}
   cancel-in-progress: true
+
 jobs:
-  validate:
+  validate-and-render:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm run check
-      - run: npm test
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Validate source
+        run: npm run check
+      - name: Run tests
+        run: npm test
+      - name: Ensure Chromium for Remotion
+        run: npx remotion browser ensure
+      - name: Render private smoke-test video
+        run: |
+          npm run render:smoke
+          test -s "$RUNNER_TEMP/animated-video-smoke.mp4"
+          ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 "$RUNNER_TEMP/animated-video-smoke.mp4"
+          rm -f "$RUNNER_TEMP/animated-video-smoke.mp4"
