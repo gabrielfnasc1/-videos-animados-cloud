@@ -2,29 +2,25 @@
 
 Motor online para criação de vídeos animados. Código-fonte público; vídeos, credenciais e dados pessoais privados.
 
-## Estado da implementação
+## Estado atual
 
-A estrutura inicial está criada. O projeto ainda não provisiona serviços externos nem realiza renderização de MP4.
+- Estrutura da aplicação e contrato de aprovação implementados.
+- Primeiro template 2D em Remotion criado.
+- GitHub Actions valida o código e executa um render MP4 de teste em runner temporário.
+- O MP4 de teste é apagado no fim do workflow; nenhum vídeo privado é publicado no repositório.
 
 ## Componentes
 
 - `api/`: contrato de jobs e validação de aprovações.
-- `renderer/`: ponto de entrada do renderizador cloud.
-- `engines/2d/`: primeiro motor planejado.
+- `renderer/`: composição e renderização Remotion.
+- `engines/2d/`: primeiro motor 2D.
 - `engines/3d/`: etapa futura.
 - `audio/`: pipeline de locução e mixagem.
-- `.github/workflows/`: validação automatizada.
+- `.github/workflows/`: validação automatizada e render de smoke test.
 
-## Regras do produto
+## Formato inicial
 
-- Formato inicial vertical 9:16, 1080x1920, 30 fps.
-- Aprovação humana do roteiro e do storyboard antes da renderização.
-- Não publicar automaticamente em redes sociais nesta fase.
-- Não ativar serviços pagos sem autorização explícita.
-
-## Validação
-
-GitHub Actions executa verificações de sintaxe e testes automaticamente em pushes e pull requests.
+Vertical 9:16, 1080x1920, 30 fps, MP4 H.264. Roteiro e storyboard precisam de aprovação humana antes de qualquer renderização de conteúdo final.
 
 ## Privacidade
 
